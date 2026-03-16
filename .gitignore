@@ -1,0 +1,14 @@
+# Ignore Maven build output
+target/
+
+# Ignore IDE files (IntelliJ, Eclipse, VS Code)
+*.iml
+.idea/
+.settings/
+.project/
+.classpath/
+.vscode/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db

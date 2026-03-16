@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-fragment xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+              https://jakarta.ee/xml/ns/jakartaee/web-fragment_5_0.xsd"
+              version="5.0">
+
+    <name>SentinelGatewayLibrary</name>
+
+    <listener>
+        <listener-class>com.sentinel.utils.GatewayLifecycleListener</listener-class>
+    </listener>
+    <filter>
+        <filter-name>SentinelLogger</filter-name>
+        <filter-class>com.sentinel.filters.GatewayLogger</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>SentinelLogger</filter-name>
+        <url-pattern>/*</url-pattern> </filter-mapping>
+
+    <servlet>
+    <servlet-name>SentinelProxy</servlet-name>
+    <servlet-class>com.sentinel.servlets.ProxyServlet</servlet-class>
+    <init-param>
+        <param-name>allowed-domains</param-name>
+        <param-value>google.com,github.com,wikipedia.org</param-value>
+    </init-param>
+
+    <filter>
+    <filter-name>SentinelRateLimiter</filter-name>
+    <filter-class>com.sentinel.filters.RateLimitFilter</filter-class>
+    <init-param>
+        <param-name>max-requests</param-name>
+        <param-value>5</param-value> </init-param>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>SentinelRateLimiter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>SentinelProxy</servlet-name>
+        <url-pattern>/gateway</url-pattern>
+    </servlet-mapping>
+
+    <listener>
+        <listener-class>com.sentinel.utils.GatewayLifecycleListener</listener-class>
+    </listener>
+
+</web-fragment>
