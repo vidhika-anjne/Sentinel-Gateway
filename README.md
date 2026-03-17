@@ -11,7 +11,7 @@
 *   **On-the-fly Data Masking:** Automatically detects and masks sensitive information (like emails) in response bodies before they reach the client.
 *   **Performance Optimization:** Transparent **GZIP Compression** for all proxied and transformed content to minimize bandwidth usage.
 *   **Real-time Observability:** `GatewayLogger` and `GatewayLifecycleListener` provide detailed traffic logs and system health monitoring.
-*   **Plug-and-Play Integration:** Uses `web-fragment.xml` for zero-config auto-registration in any Jakarta-compliant container (Tomcat 10+).
+*   **Plug-and-Play Integration:** Includes `web-fragment.xml` for Jakarta containers and **Spring Boot Auto-Configuration** for modern Spring applications.
 
 ---
 
@@ -31,6 +31,7 @@ The gateway is built on a modular filter-based architecture:
 
 - **Language:** Java 17
 - **Specification:** Jakarta Servlet API 6.0
+- **Framework Support:** Spring Boot 3.x (Auto-configuration included)
 - **Build System:** Maven
 - **Compatible Servers:** Tomcat 10.1+, Jetty 11+, GlassFish 7+
 
@@ -54,6 +55,12 @@ mvn clean package
 You can run the gateway immediately using the included Maven Tomcat plugin:
 ```bash
 mvn tomcat7:run
+
+### Spring Boot Integration
+To use Sentinel in a Spring Boot project, simply add it as a dependency. The `SentinelAutoConfiguration` will automatically:
+- Register the `GatewayLogger` for all requests (`/*`).
+- Register the `ProxyServlet` at the `/gateway/*` endpoint.
+
 ```
 Once started:
 - **Landing Page:** http://localhost:8080/
